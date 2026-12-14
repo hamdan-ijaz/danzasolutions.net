@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #05070b;
+  --color-surface: #090d14;
+  --color-card: #0d121b;
+  --color-elevated: #111722;
+
+  --color-violet: #8b5cf6;
+  --color-indigo: #6366f1;
+  --color-sky: #38bdf8;
+
+  --color-ink: #f8fafc;
+  --color-muted: #a1a1aa;
+  --color-faint: #71717a;
+
+  --color-success: #22c55e;
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-manrope);
+
+  --container-page: 1280px;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.35);
+  color: #ffffff;
+}
+
+.gradient-primary {
+  background-image: linear-gradient(135deg, #8b5cf6, #6366f1);
+}
+
+.text-gradient-primary {
+  background-image: linear-gradient(135deg, #8b5cf6, #6366f1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-violet {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.16), transparent 65%);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

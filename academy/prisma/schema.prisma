@@ -1,0 +1,75 @@
+// Prisma schema for Danza Academy admin panel.
+//
+// SQLite's Prisma connector does not reliably support a native `Json` column
+// type, so nested/array content (skills, tools, requirements, curriculum
+// weeks, projects, reviews, faq, etc.) is stored as JSON-serialized `String`
+// columns. Use the helpers in `lib/course-mapper.ts` to convert to/from the
+// typed shapes the rest of the app (and the public pages) expect.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Instructor {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  name            String
+  role            String
+  yearsExperience Int
+  bio             String
+  image           String
+  linkedin        String
+  courses         Course[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Course {
+  id            String  @id @default(cuid())
+  slug          String  @unique
+  title         String
+  shortTitle    String
+  category      String
+  tags          String // JSON string[]
+  tagline       String
+  level         String
+  duration      String
+  durationWeeks Int
+  lessons       Int
+  projectsCount Int
+  students      Int
+  price         Int
+  rating        Float
+  reviewsCount  Int
+  certificate   Boolean @default(true)
+
+  // Thumbnail theme (flattened CourseThumbnailTheme)
+  thumbnailIcon          String
+  thumbnailSecondaryIcon String?
+  thumbnailFrom          String
+  thumbnailTo            String
+  thumbnailGlow          String
+
+  overview          String
+  whatYouWillLearn  String // JSON string[]
+  skills            String // JSON string[]
+  curriculum        String // JSON CurriculumWeek[]
+  projects          String // JSON CourseProject[]
+  tools             String // JSON string[]
+  requirements      String // JSON string[]
+  whoIsThisFor      String // JSON string[]
+  certificateBlurb  String
+  reviews           String // JSON CourseReview[]
+  faq               String // JSON CourseFaq[]
+
+  instructorId String
+  instructor   Instructor @relation(fields: [instructorId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
